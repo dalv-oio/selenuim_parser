@@ -215,8 +215,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options) -> str:
         
         """The method searches for a product to parse using Selenium"""
-        
-        url = "https://brain.com.ua/ukr/"
+    
+        # write in " url =  '' " website url.        
+
+        url = ""
     
 
         service = Service(executable_path=ChromeDriverManager().install())
@@ -233,7 +235,11 @@ class Command(BaseCommand):
         try:
             search_input = driver.find_element("xpath", "//input[@class='quick-search-input']")
             search_input.clear()
+            
+            # write in "search_input.send_keys('  ')" product full name. !!! Important product name must be phone name !!!
+
             search_input.send_keys("Apple iPhone 16 128GB Black")
+            
             time.sleep(2)
         except NoSuchElementException:
             return 
